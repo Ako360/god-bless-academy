@@ -1,0 +1,210 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  --gba-primary: #1D4E89;
+  --gba-primary-light: #2B6CB0;
+  --gba-secondary: #F8B400;
+  --gba-secondary-light: #FFC933;
+  --gba-accent: #E85D2A;
+  --gba-bg: #F4F1FA;
+  --gba-bg-card: rgba(255, 255, 255, 0.82);
+  --gba-text: #1E293B;
+  --gba-text-muted: #64748B;
+  --gba-success: #10B981;
+  --gba-warning: #F59E0B;
+  --gba-danger: #EF4444;
+  --gba-info: #3B82F6;
+  --gba-radius-card: 20px;
+  --gba-radius-button: 14px;
+  --gba-radius-input: 12px;
+  --gba-shadow-clay: 8px 8px 20px rgba(30, 41, 59, 0.08), -4px -4px 12px rgba(255, 255, 255, 0.9);
+  --gba-shadow-card: 0 4px 24px rgba(30, 41, 59, 0.06), 0 1px 4px rgba(30, 41, 59, 0.04);
+  --gba-shadow-hover: 0 8px 32px rgba(30, 41, 59, 0.1), 0 2px 8px rgba(30, 41, 59, 0.06);
+  --font-heading: 'Fira Code', monospace;
+  --font-body: 'Fira Sans', sans-serif;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: 250 7% 97%;
+  --foreground: 215 28% 17%;
+  --card: 0 0% 100%;
+  --card-foreground: 215 28% 17%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 215 28% 17%;
+  --primary: 212 64% 33%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 43 94% 49%;
+  --secondary-foreground: 215 28% 17%;
+  --muted: 220 14% 92%;
+  --muted-foreground: 215 16% 47%;
+  --accent: 15 78% 54%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 220 13% 87%;
+  --input: 220 13% 87%;
+  --ring: 212 64% 33%;
+  --radius: 0.75rem;
+  --sidebar-background: 212 64% 18%;
+  --sidebar-foreground: 0 0% 95%;
+  --sidebar-primary: 43 94% 49%;
+  --sidebar-primary-foreground: 215 28% 17%;
+  --sidebar-accent: 212 50% 25%;
+  --sidebar-accent-foreground: 0 0% 95%;
+  --sidebar-border: 212 45% 22%;
+  --sidebar-ring: 43 94% 49%;
+  --chart-1: 212 64% 33%;
+  --chart-2: 160 64% 40%;
+  --chart-3: 43 94% 49%;
+  --chart-4: 15 78% 54%;
+  --chart-5: 280 60% 50%;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--gba-bg);
+  color: var(--gba-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+/* Clay-style cards */
+.clay-card {
+  background: var(--gba-bg-card);
+  border-radius: var(--gba-radius-card);
+  box-shadow: var(--gba-shadow-clay);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  transition: box-shadow 0.25s ease, transform 0.2s ease;
+}
+.clay-card:hover {
+  box-shadow: var(--gba-shadow-hover);
+}
+
+/* Soft press effect for buttons */
+.btn-press {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-press:active {
+  transform: scale(0.96);
+}
+
+/* Status badges */
+.badge-present { background: #D1FAE5; color: #065F46; }
+.badge-absent { background: #FEE2E2; color: #991B1B; }
+.badge-late { background: #FEF3C7; color: #92400E; }
+.badge-excused { background: #DBEAFE; color: #1E40AF; }
+
+/* Level badges */
+.badge-kg { background: #FCE7F3; color: #9D174D; }
+.badge-primary { background: #DBEAFE; color: #1E40AF; }
+.badge-jhs { background: #D1FAE5; color: #065F46; }
+
+/* Sidebar active state */
+.sidebar-active {
+  background: rgba(248, 180, 0, 0.15);
+  color: #F8B400;
+  border-left: 3px solid #F8B400;
+}
+
+/* Floating blobs for atmosphere */
+.blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 0;
+  animation: blobDrift 12s ease-in-out infinite alternate;
+}
+.blob-1 {
+  width: 400px; height: 400px;
+  background: var(--gba-primary);
+  top: -100px; right: -100px;
+}
+.blob-2 {
+  width: 300px; height: 300px;
+  background: var(--gba-secondary);
+  bottom: -80px; left: -60px;
+}
+
+@keyframes blobDrift {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(15px, -10px) scale(1.05); }
+  100% { transform: translate(-10px, 15px) scale(0.95); }
+}
+
+/* Grain texture overlay */
+.grain-overlay::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-sidebar-background: hsl(var(--sidebar-background));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: 'Fira Sans', sans-serif;
+  --font-mono: 'Fira Code', monospace;
+}
